@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16
+    container_name: smartcrm-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: smartcrm
+      POSTGRES_USER: smartcrm
+      POSTGRES_PASSWORD: smartcrm_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - smartcrm_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartcrm -d smartcrm"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  smartcrm_pgdata:
